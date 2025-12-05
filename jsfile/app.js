@@ -92,41 +92,57 @@ class Store {
 }
 // Event:Display Book
 document.addEventListener("DOMContentLoaded", UI.displayBooks);
+
 // Event:Add Book
-document.querySelector("#book-form").addEventListener("submit", (e) => {
-  // prevent default submit value
-  e.preventDefault();
-  // Get form values
-  const title = document.querySelector("#title").value;
-  const author = document.querySelector("#author").value;
-  const isbn = document.querySelector("#isbn").value;
+const bookForm = document.querySelector("#book-form");
+if (bookForm) {
+  bookForm.addEventListener("submit", (e) => {
+    // prevent default submit value
+    e.preventDefault();
+    // Get form values
+    const title = document.querySelector("#title").value;
+    const author = document.querySelector("#author").value;
+    const isbn = document.querySelector("#isbn").value;
 
-  // Validate
-  if (title === "" || author === "" || isbn === "") {
-    UI.showAlert("please fill the fields", "danger");
-  } else {
-    //   Instantiate Book
-    const book = new Book(title, author, isbn);
+    // Validate
+    if (title === "" || author === "" || isbn === "") {
+      UI.showAlert("please fill the fields", "danger");
+    } else {
+      //   Instantiate Book
+      const book = new Book(title, author, isbn);
 
-    //   Add Book to UI
-    UI.addBookToList(book);
+      //   Add Book to UI
+      UI.addBookToList(book);
 
-    // Add book to Store
-    Store.addBook(book);
+      // Add book to Store
+      Store.addBook(book);
 
-    // Success Message
-    UI.showAlert("Book added", "success");
+      // Success Message
+      UI.showAlert("Book added", "success");
 
-    //   clear fields
-    UI.clearFields();
-  }
-});
+      //   clear fields
+      UI.clearFields();
+    }
+  });
+}
 
 // Event:Remove Book
-document.querySelector("#book-list").addEventListener("click", (e) => {
-  // Remove book from store
-  Store.removeBook(e.target.parentElement.previousElementSibling.textContent);
-  UI.deleteBook(e.target);
-  // Success Message
-  UI.showAlert("Book removed", "info");
-});
+const bookList = document.querySelector("#book-list");
+if (bookList) {
+  bookList.addEventListener("click", (e) => {
+    // Remove book from store
+    Store.removeBook(e.target.parentElement.previousElementSibling.textContent);
+    UI.deleteBook(e.target);
+    // Success Message
+    UI.showAlert("Book removed", "info");
+  });
+}
+
+// Export classes for testing
+if (typeof module !== "undefined") {
+  module.exports = {
+    Book,
+    UI,
+    Store,
+  };
+}
